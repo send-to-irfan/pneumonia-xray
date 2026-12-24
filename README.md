@@ -19,8 +19,21 @@ Most notebooks report on the tiny official test set. Here a stratified re-split 
 
 ## Results (held-out test split)
 <!-- RESULTS -->
-_not run yet_
+| run | model | test metrics |
+|---|---|---|
+| baseline | resnet50.a1_in1k | auc=0.9967, accuracy=0.9784, macro_f1=0.9726, balanced_accuracy=0.9720, sensitivity=0.9860, specificity=0.9580 |
+| **ours** | convnext_small.fb_in22k_ft_in1k | auc=0.9968, accuracy=0.9784, macro_f1=0.9729, balanced_accuracy=0.9786, sensitivity=0.9782, specificity=0.9790 |
+
+![confusion.png](results/02_pneumonia_xray/confusion.png)
+![roc.png](results/02_pneumonia_xray/roc.png)
+![curves.png](results/02_pneumonia_xray/curves.png)
+![gradcam.png](results/02_pneumonia_xray/gradcam.png)
 <!-- /RESULTS -->
+
+<!-- NOTES -->
+### Notes on these results
+Test set: 879 images, single run. Accuracy is identical to the ResNet50 baseline (0.9784) and AUC is 0.9968 vs 0.9967; balanced accuracy (0.9786 vs 0.9720) and specificity (0.979 vs 0.958) are slightly higher. With one split and no confidence intervals this is **not** evidence that the model is better.
+<!-- /NOTES -->
 
 ## Reproduce
 1. Click the Colab badge, choose a GPU runtime, run all cells (about 20-60 min depending on the project).

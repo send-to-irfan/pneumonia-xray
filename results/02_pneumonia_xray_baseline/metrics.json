@@ -1,0 +1,117 @@
+{
+  "history": [
+    [
+      {
+        "epoch": 1,
+        "train_loss": 0.4293574614486858,
+        "val_score": 0.927156244023714
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.15456750468971828,
+        "val_score": 0.9490697225262344
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.10599996261732361,
+        "val_score": 0.953408865036772
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.08970074200667166,
+        "val_score": 0.9422629399326885
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.06629743045663881,
+        "val_score": 0.951380054206538
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.05168973875783302,
+        "val_score": 0.9488423744889821
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.03872483186754763,
+        "val_score": 0.960187126329684
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.03234239736340504,
+        "val_score": 0.9629364142351156
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.0311046615652409,
+        "val_score": 0.9629364142351156
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.02117297891884079,
+        "val_score": 0.9629364142351156
+      }
+    ]
+  ],
+  "name": "02_pneumonia_xray_baseline",
+  "task": "classification",
+  "classes": [
+    "NORMAL",
+    "PNEUMONIA"
+  ],
+  "model": "resnet50.a1_in1k",
+  "img_size": 384,
+  "folds": 1,
+  "val_best": [
+    0.9629364142351156
+  ],
+  "n_train_val": 4977,
+  "n_test": 879,
+  "test": {
+    "accuracy": 0.9783845278725825,
+    "balanced_accuracy": 0.971971315827423,
+    "macro_f1": 0.9725954793452845,
+    "kappa": 0.9451910486260842,
+    "n": 879,
+    "auc": 0.9967455000721036,
+    "sensitivity": 0.9859594383775351,
+    "specificity": 0.957983193277311,
+    "confusion_matrix": [
+      [
+        228,
+        10
+      ],
+      [
+        9,
+        632
+      ]
+    ],
+    "report": {
+      "NORMAL": {
+        "precision": 0.9620253164556962,
+        "recall": 0.957983193277311,
+        "f1-score": 0.96,
+        "support": 238.0
+      },
+      "PNEUMONIA": {
+        "precision": 0.9844236760124611,
+        "recall": 0.9859594383775351,
+        "f1-score": 0.9851909586905689,
+        "support": 641.0
+      },
+      "accuracy": 0.9783845278725825,
+      "macro avg": {
+        "precision": 0.9732244962340786,
+        "recall": 0.971971315827423,
+        "f1-score": 0.9725954793452845,
+        "support": 879.0
+      },
+      "weighted avg": {
+        "precision": 0.9783590462348615,
+        "recall": 0.9783845278725825,
+        "f1-score": 0.9783701985445447,
+        "support": 879.0
+      }
+    }
+  }
+}

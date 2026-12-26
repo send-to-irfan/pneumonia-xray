@@ -17,6 +17,37 @@ Most notebooks report on the tiny official test set. Here a stratified re-split 
 - Honest baseline: `--baseline` trains a plain ResNet50 on the **identical split**.
 - Explainability: Grad-CAM overlays (classification) / prediction overlays (segmentation).
 
+<!-- METHOD -->
+## Methodology and experimental setup
+- **Data splitting.** All images are pooled, then a fixed **15% test set** is held out with seed 42 and never used to choose a model. The split is **stratified by label** and made at image level (these datasets have no patient ids, so slices or images from one patient can fall on both sides). Training uses one split of the remaining 85%: about 70% of all images for training and 15% for validation (used for early stopping and model selection). In the published run this gave 4977 training/validation images and 879 test images.
+
+- **Methodology.** `convnext_small.fb_in22k_ft_in1k` (timm, pretrained), input 384 px, CLAHE contrast enhancement. Fine-tuned end to end with AdamW, linear warm-up then cosine decay, mixed precision, gradient clipping, EMA weights and flip test-time augmentation. Augmentation: hflip, brightness_contrast, rotation up to 10 degrees.
+
+- **Experimental setup** (seed 42, one run per configuration):
+
+| setting | ours | baseline |
+|---|---|---|
+| backbone | convnext_small.fb_in22k_ft_in1k | resnet50.a1_in1k |
+| image size | 384 | 384 |
+| max epochs (early-stop patience) | 20 (8) | 10 (8) |
+| batch size | 20 | 20 |
+| learning rate / weight decay | 0.0002 / 0.05 | 0.0003 / 0.01 |
+| optimizer | AdamW | AdamW |
+| loss | cross-entropy, label smoothing 0.1, class-weighted | cross-entropy |
+| folds | 1 | 1 |
+| mixup / EMA / TTA | 0 / 0.999 / on | 0 / 0 / off |
+
+- **Evaluation metrics.** Accuracy, balanced accuracy, macro-F1, Cohen's kappa, ROC AUC, plus sensitivity and specificity for binary tasks. The confusion matrix is saved in `metrics.json` and plotted. Per-class precision and recall are not reported separately; macro-F1 and the confusion matrix cover them.
+
+- **Baseline comparison.** Same split, plain ResNet recipe: accuracy 97.8%; this recipe: 97.8%, which is **the same** (879 test images). The two recipes also differ in epochs, folds and augmentation, so this is a comparison of recipes, not of backbones alone.
+
+- **Explainability.** Grad-CAM heat maps on test images (`results/02_pneumonia_xray/gradcam.png`) show which regions drive each prediction; they are a sanity check, not proof of correct reasoning.
+
+- **Limitations.** One seed and one held-out split, so small differences are within noise. No external test set. See the notes under the results table for caveats specific to this run.
+
+- **Future work.** CLAHE preprocessing; Imbalance handling; Grad-CAM check that the model looks at lungs not text markers; Calibration.
+<!-- /METHOD -->
+
 ## Results (held-out test split)
 <!-- RESULTS -->
 | run | model | test metrics |

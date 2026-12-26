@@ -1,6 +1,6 @@
 # Pneumonia Detection from Chest X-rays
 
-[![Open in Colab]( https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/send-to-irfan/maia-pneumonia-xray/blob/main/notebooks/train_colab.ipynb)
+[![Open in Colab]( https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/send-to-irfan/pneumonia-xray/blob/main/notebooks/train_colab.ipynb)
 
 **Modality:** Chest X-ray
 **Dataset:** [paultimothymooney/chest-xray-pneumonia](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia)
